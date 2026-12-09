@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu - ĐẠI PHONG HORROR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/Phn_Style.css}">
+    <style>
+        .Phn_IntroHero {
+            position: relative;
+            border: 1px solid var(--phn-border, #2a2e37);
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 56px 40px;
+            margin-bottom: 42px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+        }
+
+        .Phn_IntroHero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, rgba(8, 9, 12, 0.94) 35%, rgba(120, 15, 15, 0.45) 100%);
+            z-index: 1;
+        }
+
+        .Phn_IntroHeroContent {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .Phn_DossierBadge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(184, 29, 29, 0.25);
+            border: 1px solid var(--phn-accent, #b81d1d);
+            color: #ff6b6b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .Phn_IntroHeroTitle {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+            margin: 0 0 16px;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+        }
+
+        .Phn_IntroHeroDesc {
+            font-size: 1.05rem;
+            color: #d0d4dc;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .Phn_SectionBlock {
+            margin-bottom: 48px;
+        }
+
+        .Phn_SectionHeading {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 22px;
+            padding-left: 14px;
+            border-left: 4px solid var(--phn-accent, #b81d1d);
+            letter-spacing: 0.4px;
+        }
+
+        .Phn_StoryGrid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .Phn_StoryCard {
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            padding: 28px;
+            line-height: 1.8;
+            color: #d5d9e0;
+        }
+
+        .Phn_StoryCard p {
+            margin: 0 0 16px;
+        }
+
+        .Phn_StoryCard p:last-child {
+            margin-bottom: 0;
+        }
+
+        .Phn_StoryQuote {
+            margin-top: 20px;
+            padding: 14px 18px;
+            background: rgba(184, 29, 29, 0.12);
+            border-left: 3px solid var(--phn-accent, #b81d1d);
+            color: var(--phn-gold, #e6c27a);
+            font-style: italic;
+            font-size: 0.96rem;
+        }
+
+        .Phn_MetaCard {
+            background: #101217;
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .Phn_MetaTitle {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--phn-gold, #e6c27a);
+            margin: 0 0 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .Phn_MetaList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .Phn_MetaItem {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #22262e;
+            font-size: 0.94rem;
+        }
+
+        .Phn_MetaItem:last-child {
+            border-bottom: none;
+        }
+
+        .Phn_MetaKey {
+            color: var(--phn-muted, #9aa0aa);
+        }
+
+        .Phn_MetaVal {
+            color: #ffffff;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .Phn_LocationGrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .Phn_LocationCard {
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-top: 3px solid var(--phn-accent, #b81d1d);
+            border-radius: 8px;
+            padding: 22px 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .Phn_LocationCard:hover {
+            transform: translateY(-4px);
+            border-color: var(--phn-accent-hover, #e02828);
+        }
+
+        .Phn_LocationTag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--phn-gold, #e6c27a);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .Phn_LocationName {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 10px;
+        }
+
+        .Phn_LocationDesc {
+            font-size: 0.9rem;
+            color: var(--phn-muted, #a7adb8);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .Phn_FeatureGrid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .Phn_FeatureBox {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .Phn_FeatureIcon {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            background: rgba(184, 29, 29, 0.18);
+            border: 1px solid rgba(184, 29, 29, 0.5);
+            color: #ff5c5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .Phn_FeatureBody h3 {
+            margin: 0 0 8px;
+            font-size: 1.08rem;
+            color: #ffffff;
+        }
+
+        .Phn_FeatureBody p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--phn-muted, #a7adb8);
+            line-height: 1.6;
+        }
+
+        .Phn_GalleryGrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .Phn_GalleryItem {
+            background: #101217;
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .Phn_GalleryThumb {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .Phn_GalleryItem:hover .Phn_GalleryThumb {
+            transform: scale(1.06);
+        }
+
+        .Phn_GalleryCaption {
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: #d5d9e0;
+            border-top: 1px solid #22262e;
+        }
+
+        .Phn_CtaBanner {
+            background: linear-gradient(135deg, #1a0d0f 0%, #111318 100%);
+            border: 1px solid rgba(184, 29, 29, 0.55);
+            border-radius: 10px;
+            padding: 36px 32px;
+            text-align: center;
+        }
+
+        .Phn_CtaBanner h2 {
+            margin: 0 0 10px;
+            font-size: 1.6rem;
+            color: #ffffff;
+        }
+
+        .Phn_CtaBanner p {
+            margin: 0 0 24px;
+            color: var(--phn-muted, #b2b8c2);
+        }
+
+        .Phn_CtaGroup {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .Phn_SecondaryBtn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: transparent;
+            color: #ffffff;
+            border: 1.5px solid var(--phn-border, #4a505c);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .Phn_SecondaryBtn:hover {
+            border-color: var(--phn-gold, #e6c27a);
+            color: var(--phn-gold, #e6c27a);
+        }
+
+        .Phn_Lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1200;
+            padding: 24px;
+        }
+
+        .Phn_Lightbox.phn_show {
+            display: flex;
+        }
+
+        .Phn_LightboxImg {
+            max-width: 92%;
+            max-height: 85vh;
+            border: 2px solid var(--phn-accent, #b81d1d);
+            border-radius: 6px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        @media (max-width: 992px) {
+            .Phn_StoryGrid {
+                grid-template-columns: 1fr;
+            }
+
+            .Phn_LocationGrid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .Phn_GalleryGrid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .Phn_IntroHero {
+                padding: 36px 22px;
+            }
+
+            .Phn_LocationGrid,
+            .Phn_FeatureGrid,
+            .Phn_GalleryGrid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/Phn_Header :: header}"></div>
+<div th:replace="~{fragments/Phn_Sidebar :: sidebar}"></div>
+
+<main class="Phn_PageContainer">
+
+    <section class="Phn_IntroHero" th:style="'background-image: url(' + @{/images/phn_shot_1.jpg} + ');'">
+        <div class="Phn_IntroHeroContent">
+            <span class="Phn_DossierBadge">Hồ Sơ Dự Án • Unity 6 Horror</span>
+            <h1 class="Phn_IntroHeroTitle">Bí Ẩn Trường Tiểu Học Đại Phong</h1>
+            <p class="Phn_IntroHeroDesc">
+                Một trò chơi kinh dị sinh tồn góc nhìn thứ nhất lấy cảm hứng từ không gian trường học Việt Nam lúc xế chiều sập tối, nơi từng tiếng bước chân vọng lại trong hành lang đều có thể là dấu hiệu của hiểm nguy.
+            </p>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Cốt Truyện &amp; Bối Cảnh</h2>
+        <div class="Phn_StoryGrid">
+            <div class="Phn_StoryCard">
+                <p>
+                    Câu chuyện bắt đầu khi nhân vật chính buộc phải quay trở lại <strong>lớp 4A2</strong> thuộc Trường Tiểu học Đại Phong vào lúc trời đã chạng vạng tối. Cánh cổng trường bất ngờ đóng sập, ánh đèn hành lang chập chờn và toàn bộ khuôn viên chìm vào sự tĩnh lặng đến rợn người.
+                </p>
+                <p>
+                    Không có vũ khí để đối đầu trực diện, bạn chỉ có thể dựa vào ánh đèn pin yếu ớt, sự quan sát tỉ mỉ và khả năng giữ bình tĩnh để lần theo những mảnh ghi chép bị bỏ quên. Một <strong>bóng trắng</strong> lẩn khuất giữa các dãy phòng học đang âm thầm truy tìm bất kỳ ai còn nán lại sau giờ tan trường.
+                </p>
+                <div class="Phn_StoryQuote">
+                    "Đừng quay đầu khi nghe tiếng bước chân sau lưng. Hãy tìm một chiếc tủ trống và nín thở cho đến khi hành lang im bặt."
+                </div>
+            </div>
+
+            <div class="Phn_MetaCard">
+                <div>
+                    <h3 class="Phn_MetaTitle">Thông Tin Tổng Quan</h3>
+                    <ul class="Phn_MetaList">
+                        <li class="Phn_MetaItem">
+                            <span class="Phn_MetaKey">Tên trò chơi</span>
+                            <span class="Phn_MetaVal">Đại Phong</span>
+                        </li>
+                        <li class="Phn_MetaItem">
+                            <span class="Phn_MetaKey">Thể loại</span>
+                            <span class="Phn_MetaVal">Kinh dị, Lén lút, Giải đố</span>
+                        </li>
+                        <li class="Phn_MetaItem">
+                            <span class="Phn_MetaKey">Góc nhìn</span>
+                            <span class="Phn_MetaVal">Thứ nhất (FPS)</span>
+                        </li>
+                        <li class="Phn_MetaItem">
+                            <span class="Phn_MetaKey">Nền tảng</span>
+                            <span class="Phn_MetaVal">PC (Windows)</span>
+                        </li>
+                        <li class="Phn_MetaItem">
+                            <span class="Phn_MetaKey">Engine</span>
+                            <span class="Phn_MetaVal">Unity 6</span>
+                        </li>
+                        <li class="Phn_MetaItem">
+                            <span class="Phn_MetaKey">Phiên bản</span>
+                            <span class="Phn_MetaVal">v1.0 (Đồ án tốt nghiệp)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Các Khu Vực Chính Trong Trường</h2>
+        <div class="Phn_LocationGrid">
+            <article class="Phn_LocationCard">
+                <span class="Phn_LocationTag">Khu vực 01</span>
+                <h3 class="Phn_LocationName">Lớp 4A2</h3>
+                <p class="Phn_LocationDesc">Điểm khởi đầu của hành trình. Nơi lưu giữ những dấu vết đầu tiên và chìa khóa mở ra hành lang khu phòng chức năng.</p>
+            </article>
+
+            <article class="Phn_LocationCard">
+                <span class="Phn_LocationTag">Khu vực 02</span>
+                <h3 class="Phn_LocationName">Phòng Y Tế</h3>
+                <p class="Phn_LocationDesc">Căn phòng nồng mùi thuốc sát trùng với ánh đèn nhấp nháy, ẩn chứa hồ sơ ghi chép bất thường về các sự cố cũ.</p>
+            </article>
+
+            <article class="Phn_LocationCard">
+                <span class="Phn_LocationTag">Khu vực 03</span>
+                <h3 class="Phn_LocationName">Phòng Hiệu Trưởng</h3>
+                <p class="Phn_LocationDesc">Nơi cất giữ chìa khóa quan trọng và các tài liệu bị khóa kín, đòi hỏi người chơi phải giải mã đúng manh mối.</p>
+            </article>
+
+            <article class="Phn_LocationCard">
+                <span class="Phn_LocationTag">Khu vực 04</span>
+                <h3 class="Phn_LocationName">Căng Tin</h3>
+                <p class="Phn_LocationDesc">Khu vực rộng nhưng nhiều góc khuất nguy hiểm, nơi bóng trắng thường xuyên tuần tra dọc theo các dãy bàn ăn.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Tính Năng Nổi Bật</h2>
+        <div class="Phn_FeatureGrid">
+            <div class="Phn_FeatureBox">
+                <div class="Phn_FeatureIcon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <div class="Phn_FeatureBody">
+                    <h3>Không Gian Kinh Dị Góc Nhìn Thứ Nhất</h3>
+                    <p>Tái hiện bối cảnh trường tiểu học quen thuộc với hiệu ứng ánh sáng thời gian thực trên Unity 6 và âm thanh không gian 3D căng thẳng.</p>
+                </div>
+            </div>
+
+            <div class="Phn_FeatureBox">
+                <div class="Phn_FeatureIcon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                        <line x1="12" y1="2" x2="12" y2="22"/>
+                        <circle cx="9" cy="12" r="1"/>
+                        <circle cx="15" cy="12" r="1"/>
+                    </svg>
+                </div>
+                <div class="Phn_FeatureBody">
+                    <h3>Cơ Chế Lén Lút &amp; Ẩn Nấp Tủ Đồ</h3>
+                    <p>Lắng nghe nhịp bước chân, tắt đèn pin kịp lúc và chui vào các tủ đồ dọc hành lang để tránh khỏi tầm nhìn của bóng trắng.</p>
+                </div>
+            </div>
+
+            <div class="Phn_FeatureBox">
+                <div class="Phn_FeatureIcon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <line x1="12" y1="3" x2="12" y2="9"/>
+                        <line x1="12" y1="15" x2="12" y2="21"/>
+                        <line x1="3" y1="12" x2="9" y2="12"/>
+                        <line x1="15" y1="12" x2="21" y2="12"/>
+                    </svg>
+                </div>
+                <div class="Phn_FeatureBody">
+                    <h3>Vòng Tròn Trang Bị Nhanh</h3>
+                    <p>Chuyển đổi linh hoạt giữa đèn pin, chìa khóa và các vật phẩm nhiệm vụ ngay trong lúc bị truy đuổi mà không làm gián đoạn mạch chơi.</p>
+                </div>
+            </div>
+
+            <div class="Phn_FeatureBox">
+                <div class="Phn_FeatureIcon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                </div>
+                <div class="Phn_FeatureBody">
+                    <h3>Giải Đố &amp; Lưu Tiến Trình Cục Bộ</h3>
+                    <p>Kết nối các mảnh manh mối giữa nhiều phòng học để mở khóa lối thoát, hỗ trợ lưu tiến trình chơi cục bộ trực tiếp trên máy tính.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Hình Ảnh Trong Game</h2>
+        <div class="Phn_GalleryGrid">
+            <div class="Phn_GalleryItem" onclick="Phn_OpenLightbox(this)">
+                <img class="Phn_GalleryThumb" th:src="@{/images/phn_bg_hero.jpg}" alt="Hành lang Trường Tiểu học Đại Phong">
+                <div class="Phn_GalleryCaption">Hành lang chìm trong bóng tối khi trời sập xuống</div>
+            </div>
+            <div class="Phn_GalleryItem" onclick="Phn_OpenLightbox(this)">
+                <img class="Phn_GalleryThumb" th:src="@{/images/phn_shot_1.jpg}" alt="Khám phá lớp 4A2">
+                <div class="Phn_GalleryCaption">Truy tìm manh mối bỏ quên tại lớp học 4A2</div>
+            </div>
+            <div class="Phn_GalleryItem" onclick="Phn_OpenLightbox(this)">
+                <img class="Phn_GalleryThumb" th:src="@{/images/phn_shot_2.jpg}" alt="Ẩn nấp khỏi bóng trắng">
+                <div class="Phn_GalleryCaption">Căng thẳng sinh tồn và ẩn nấp giữa các khu phòng</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="Phn_CtaBanner">
+        <h2>Sẵn Sàng Bước Vào Trường Đại Phong?</h2>
+        <p>Xem trước các phím điều khiển cơ bản hoặc tải ngay bản dựng v1.0 cho Windows.</p>
+        <div class="Phn_CtaGroup">
+            <a th:href="@{/Phn_HuongDan}" class="Phn_SecondaryBtn">Xem Hướng Dẫn Chơi</a>
+            <a th:href="@{/Phn_TaiGame}" class="Phn_ActionBtn">Tải Game (PC)</a>
+        </div>
+    </section>
+
+</main>
+
+<div id="phn_lightbox" class="Phn_Lightbox" onclick="Phn_CloseLightbox()">
+    <img id="phn_lightbox_img" class="Phn_LightboxImg" src="" alt="Xem ảnh phóng to">
+</div>
+
+<div th:replace="~{fragments/Phn_Footer :: footer}"></div>
+
+<script>
+    function Phn_OpenLightbox(phn_element) {
+        const phn_img = phn_element.querySelector('img');
+        document.getElementById('phn_lightbox_img').src = phn_img.src;
+        document.getElementById('phn_lightbox').classList.add('phn_show');
+    }
+
+    function Phn_CloseLightbox() {
+        document.getElementById('phn_lightbox').classList.remove('phn_show');
+    }
+</script>
+</body>
+</html>

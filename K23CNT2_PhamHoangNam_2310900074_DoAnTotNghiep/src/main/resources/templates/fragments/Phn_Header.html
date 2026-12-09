@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" style="background: #0d0d10; border-bottom: 1px solid rgba(255, 255, 255, 0.12); position: sticky; top: 0; z-index: 1000; width: 100%;">
+    <button type="button"
+            onclick="if(typeof Phn_ToggleSidebar === 'function'){ Phn_ToggleSidebar(); } else { var sb = document.getElementById('phnSidebar'); if(sb){ sb.style.transform = sb.style.transform === 'translateX(0px)' ? 'translateX(-100%)' : 'translateX(0px)'; } }"
+            aria-label="Mở danh mục"
+            style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #e6cf9b; padding: 6px; cursor: pointer; display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; z-index: 1001;">
+        <span style="display: block; width: 22px; height: 2.5px; background-color: #e6cf9b; border-radius: 2px;"></span>
+        <span style="display: block; width: 22px; height: 2.5px; background-color: #e6cf9b; border-radius: 2px;"></span>
+        <span style="display: block; width: 22px; height: 2.5px; background-color: #e6cf9b; border-radius: 2px;"></span>
+    </button>
+
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+        <a th:href="@{/Phn_Index}" style="font-family: 'Playfair Display', 'Times New Roman', Times, serif; font-size: 1.55rem; font-weight: 900; color: #e6cf9b; -webkit-text-stroke: 0.5px #e6cf9b; text-decoration: none; letter-spacing: 3px; text-transform: uppercase; line-height: 1;">
+            ĐẠI PHONG
+        </a>
+
+        <nav style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap;">
+            <a th:href="@{/Phn_Index#phn_story}" style="color: #d4d4d8; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Cốt Truyện</a>
+            <a th:href="@{/Phn_Index#phn_gameplay}" style="color: #d4d4d8; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Lối Chơi</a>
+            <a th:href="@{/Phn_Index#phn_gallery}" style="color: #d4d4d8; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Hình Ảnh</a>
+            <a th:href="@{/Phn_Index#phn_specs}" style="color: #d4d4d8; text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Cấu Hình</a>
+            <a th:href="@{/Phn_TaiGame}" style="background: #b91c1c; color: #ffffff; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 8px 18px; border-radius: 6px; transition: background 0.2s ease;" onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#b91c1c'">Tải Game</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Chơi - ĐẠI PHONG HORROR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/Phn_Style.css}">
+    <style>
+        .Phn_GuideHero {
+            background: linear-gradient(125deg, #170c0e 0%, #101217 65%, #191d24 100%);
+            border: 1px solid var(--phn-border, #2a2e37);
+            border-left: 4px solid var(--phn-accent, #b81d1d);
+            border-radius: 10px;
+            padding: 40px 36px;
+            margin-bottom: 42px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .Phn_GuideBadge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(184, 29, 29, 0.22);
+            border: 1px solid var(--phn-accent, #b81d1d);
+            color: #ff6b6b;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .Phn_GuideTitle {
+            font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 12px;
+            line-height: 1.25;
+        }
+
+        .Phn_GuideSubtitle {
+            font-size: 1rem;
+            color: #c8cdd6;
+            line-height: 1.7;
+            max-width: 760px;
+            margin: 0;
+        }
+
+        .Phn_SectionBlock {
+            margin-bottom: 46px;
+        }
+
+        .Phn_SectionHeading {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 22px;
+            padding-left: 14px;
+            border-left: 4px solid var(--phn-accent, #b81d1d);
+        }
+
+        .Phn_ControlsGrid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .Phn_ControlCard {
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .Phn_ControlGroupTitle {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--phn-gold, #e6c27a);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #232730;
+        }
+
+        .Phn_KeyList {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .Phn_KeyRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #1e222a;
+        }
+
+        .Phn_KeyRow:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .Phn_KeyLabel {
+            color: #dde1e8;
+            font-size: 0.95rem;
+        }
+
+        .Phn_KeyCombo {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .Phn_KeyCap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            padding: 5px 10px;
+            background: #1c2029;
+            border: 1px solid #3a404d;
+            border-bottom: 3px solid #090b0f;
+            border-radius: 5px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .Phn_MechanicsGrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .Phn_MechanicCard {
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-top: 3px solid var(--phn-accent, #b81d1d);
+            border-radius: 8px;
+            padding: 24px 22px;
+        }
+
+        .Phn_MechanicNum {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .Phn_MechanicCard h3 {
+            margin: 0 0 10px;
+            font-size: 1.12rem;
+            color: #ffffff;
+        }
+
+        .Phn_MechanicCard p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--phn-muted, #a7adb8);
+            line-height: 1.65;
+        }
+
+        .Phn_SurvivalBox {
+            background: rgba(184, 29, 29, 0.09);
+            border: 1px solid rgba(184, 29, 29, 0.45);
+            border-radius: 8px;
+            padding: 26px 28px;
+        }
+
+        .Phn_SurvivalTitle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ff7070;
+        }
+
+        .Phn_SurvivalList {
+            margin: 0;
+            padding-left: 20px;
+            color: #d7dbe2;
+            line-height: 1.85;
+            font-size: 0.95rem;
+        }
+
+        .Phn_SurvivalList li {
+            margin-bottom: 8px;
+        }
+
+        .Phn_SurvivalList li:last-child {
+            margin-bottom: 0;
+        }
+
+        .Phn_InstallTimeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .Phn_InstallStep {
+            background: #101217;
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            padding: 22px 20px;
+            position: relative;
+        }
+
+        .Phn_StepCircle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--phn-accent, #b81d1d);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .Phn_InstallStep h3 {
+            margin: 0 0 8px;
+            font-size: 1.02rem;
+            color: #ffffff;
+        }
+
+        .Phn_InstallStep p {
+            margin: 0;
+            font-size: 0.89rem;
+            color: var(--phn-muted, #a7adb8);
+            line-height: 1.6;
+        }
+
+        .Phn_GuideCta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 10px;
+            padding: 28px 32px;
+        }
+
+        .Phn_GuideCtaText h2 {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+        .Phn_GuideCtaText p {
+            margin: 0;
+            color: var(--phn-muted, #a7adb8);
+            font-size: 0.95rem;
+        }
+
+        .Phn_GuideCtaBtns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .Phn_OutlineBtn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1.5px solid #4a505c;
+            border-radius: 6px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .Phn_OutlineBtn:hover {
+            border-color: var(--phn-gold, #e6c27a);
+            color: var(--phn-gold, #e6c27a);
+        }
+
+        @media (max-width: 992px) {
+            .Phn_ControlsGrid,
+            .Phn_MechanicsGrid {
+                grid-template-columns: 1fr;
+            }
+
+            .Phn_InstallTimeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .Phn_GuideHero {
+                padding: 28px 20px;
+            }
+
+            .Phn_InstallTimeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/Phn_Header :: header}"></div>
+<div th:replace="~{fragments/Phn_Sidebar :: sidebar}"></div>
+
+<main class="Phn_PageContainer">
+
+    <section class="Phn_GuideHero">
+        <span class="Phn_GuideBadge">Sổ Tay Sinh Tồn • Đại Phong v1.0</span>
+        <h1 class="Phn_GuideTitle">Hướng Dẫn Điều Khiển &amp; Cài Đặt</h1>
+        <p class="Phn_GuideSubtitle">
+            Nắm vững các phím thao tác, cách sử dụng vòng tròn vật phẩm và quy tắc ẩn nấp để sống sót cứu nhân vật Hùng rồi rời khỏi Trường Tiểu học Đại Phong.
+        </p>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Bảng Phím Điều Khiển (PC)</h2>
+        <div class="Phn_ControlsGrid">
+            <div class="Phn_ControlCard">
+                <h3 class="Phn_ControlGroupTitle">Di Chuyển &amp; Góc Nhìn</h3>
+                <ul class="Phn_KeyList">
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Di chuyển bốn hướng</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">W</kbd>
+                            <kbd class="Phn_KeyCap">A</kbd>
+                            <kbd class="Phn_KeyCap">S</kbd>
+                            <kbd class="Phn_KeyCap">D</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Xoay camera quan sát</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">Chuột</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Chạy nhanh (tốn thể lực)</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">Shift</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Ngồi / Đi lén giảm tiếng động</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">C</kbd>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="Phn_ControlCard">
+                <h3 class="Phn_ControlGroupTitle">Tương Tác &amp; Vật Phẩm</h3>
+                <ul class="Phn_KeyList">
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Mở cửa / Nhặt đồ / Trốn vào tủ, gầm bàn</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">E</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Bật hoặc tắt đèn pin</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">F</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Mở vòng tròn trang bị nhanh</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">T</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Mở túi đồ</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">Tab</kbd>
+                        </span>
+                    </li>
+                    <li class="Phn_KeyRow">
+                        <span class="Phn_KeyLabel">Tạm dừng / Cài đặt</span>
+                        <span class="Phn_KeyCombo">
+                            <kbd class="Phn_KeyCap">Esc</kbd>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Cơ Chế Cốt Lõi Cần Biết</h2>
+        <div class="Phn_MechanicsGrid">
+            <article class="Phn_MechanicCard">
+                <span class="Phn_MechanicNum">Cơ chế 01</span>
+                <h3>Quản Lý Ánh Sáng Đèn Pin</h3>
+                <p>Đèn pin giúp bạn đọc manh mối trong phòng tối nhưng ánh sáng sẽ thu hút sự chú ý của bóng trắng từ xa. Hãy tắt đèn ngay khi nghe tiếng bước chân lạ đến gần.</p>
+            </article>
+
+            <article class="Phn_MechanicCard">
+                <span class="Phn_MechanicNum">Cơ chế 02</span>
+                <h3>Ẩn Nấp Trong Tủ Đồ</h3>
+                <p>Khi bị truy đuổi, cắt đuôi khỏi tầm nhìn rồi nhấn <strong>E</strong> gần tủ đồ trống để chui vào. Giữ nguyên vị trí cho tới khi âm thanh xung quanh trở lại tĩnh lặng.</p>
+            </article>
+
+            <article class="Phn_MechanicCard">
+                <span class="Phn_MechanicNum">Cơ chế 03</span>
+                <h3>Vòng Tròn Trang Bị &amp; Giải Đố</h3>
+                <p>Giữ phím <strong>T</strong> để chọn nhanh chìa khóa, sơ đồ và đèn pin</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <div class="Phn_SurvivalBox">
+            <h2 class="Phn_SurvivalTitle">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                Mẹo Sinh Tồn Cho Người Chơi Mới
+            </h2>
+            <ul class="Phn_SurvivalList">
+                <li><strong>Đeo tai nghe khi chơi:</strong> Âm thanh 3D giúp bạn xác định chính xác hướng di chuyển của bóng trắng trong hành lang.</li>
+                <li><strong>Ghi nhớ vị trí tủ trống:</strong> Mỗi khi bước vào một khu vực mới như Căng Tin hay Phòng Hiệu Trưởng, hãy liếc nhanh chỗ ẩn nấp gần nhất trước khi nhặt đồ.</li>
+                <li><strong>Không chạy liên tục:</strong> Tiếng chạy nhanh phát ra âm thanh lớn và làm cạn thanh thể lực đúng lúc bạn cần bứt tốc thoát thân.</li>
+                <li><strong>Kiểm tra lại góc khuất:</strong> Chìa khóa và mảnh ghi chép thường đặt trên mặt bàn giáo viên, tủ thuốc hoặc gần cửa sổ.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="Phn_SectionBlock">
+        <h2 class="Phn_SectionHeading">Cách Cài Đặt &amp; Khởi Chạy Trên Windows</h2>
+        <div class="Phn_InstallTimeline">
+            <div class="Phn_InstallStep">
+                <div class="Phn_StepCircle">1</div>
+                <h3>Tải gói cài đặt</h3>
+                <p>Truy cập trang Tải Game và tải tệp nén <strong>DaiPhong_v1.0.zip</strong> về ổ đĩa còn trống ít nhất 500MB.</p>
+            </div>
+
+            <div class="Phn_InstallStep">
+                <div class="Phn_StepCircle">2</div>
+                <h3>Giải nén toàn bộ</h3>
+                <p>Nhấp chuột phải vào tệp <code>.zip</code>, chọn <strong>Extract All</strong> hoặc dùng WinRAR/7-Zip để giải nén ra thư mục riêng.</p>
+            </div>
+
+            <div class="Phn_InstallStep">
+                <div class="Phn_StepCircle">3</div>
+                <h3>Chạy tệp trò chơi</h3>
+                <p>Mở thư mục vừa giải nén và nhấp đúp vào tệp <strong>DaiPhong.exe</strong>. Không tách rời file <code>.exe</code> khỏi thư mục <code>DaiPhong_Data</code>.</p>
+            </div>
+
+            <div class="Phn_InstallStep">
+                <div class="Phn_StepCircle">4</div>
+                <h3>Tùy chỉnh đồ họa</h3>
+                <p>Vào mục <strong>Cài Đặt</strong> chỉnh độ nhạy, âm lượng để phù hợp với nhu cầu chơi game của bạn.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="Phn_GuideCta">
+        <div class="Phn_GuideCtaText">
+            <h2>Đã Nắm Rõ Luật Chơi?</h2>
+            <p>Tải ngay bản dựng mới nhất hoặc gửi góp ý nếu bạn phát hiện lỗi trong quá trình trải nghiệm.</p>
+        </div>
+        <div class="Phn_GuideCtaBtns">
+            <a th:href="@{/Phn_LienHe}" class="Phn_OutlineBtn">Gửi Góp Ý / Báo Lỗi</a>
+            <a th:href="@{/Phn_TaiGame}" class="Phn_ActionBtn">Đi Tới Trang Tải Game</a>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/Phn_Footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tải Game - ĐẠI PHONG HORROR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/Phn_Style.css}">
+    <style>
+        .Phn_SpecBlockSpace {
+            margin-top: 24px;
+        }
+
+        .Phn_DownloadCardFlex {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .Phn_DownloadActionWrap {
+            margin-top: 24px;
+        }
+
+        .Phn_DownloadNotice {
+            margin-top: 12px;
+            color: var(--phn-gold, #e6cfa3);
+            font-size: 0.88rem;
+            min-height: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/Phn_Header :: header}"></div>
+<div th:replace="~{fragments/Phn_Sidebar :: sidebar}"></div>
+
+<main class="Phn_PageContainer">
+    <h1 class="Phn_PageTitle">Tải Xuống Đại Phong (Windows)</h1>
+    <p class="Phn_PageSubtitle">Phiên bản v1.0 xây dựng trên nền tảng Unity 6 (URP) dành cho hệ điều hành Windows 64-bit.</p>
+
+    <div class="Phn_GridTwo">
+        <section class="Phn_Card">
+            <h2>Cấu Hình Tối Thiểu (Ước Tính)</h2>
+            <table class="Phn_KeyTable">
+                <tr>
+                    <th>Hệ điều hành</th>
+                    <td>Windows 10 64-bit trở lên</td>
+                </tr>
+                <tr>
+                    <th>CPU</th>
+                    <td>4 nhân, ví dụ Intel Core i3-8100 hoặc AMD Ryzen 3 2200G</td>
+                </tr>
+                <tr>
+                    <th>RAM</th>
+                    <td>8 GB</td>
+                </tr>
+                <tr>
+                    <th>Card đồ họa</th>
+                    <td>Hỗ trợ DirectX 11, ví dụ GTX 1050 Ti hoặc RX 560, VRAM 4 GB</td>
+                </tr>
+                <tr>
+                    <th>Ổ cứng</th>
+                    <td>Khoảng 2 GB trống</td>
+                </tr>
+                <tr>
+                    <th>Âm thanh</th>
+                    <td>Card âm thanh tiêu chuẩn</td>
+                </tr>
+            </table>
+
+            <h2 class="Phn_SpecBlockSpace">Cấu Hình Khuyến Nghị</h2>
+            <table class="Phn_KeyTable">
+                <tr>
+                    <th>CPU</th>
+                    <td>6 nhân, ví dụ Intel i5-10400 hoặc Ryzen 5 3600</td>
+                </tr>
+                <tr>
+                    <th>RAM</th>
+                    <td>16 GB</td>
+                </tr>
+                <tr>
+                    <th>Card đồ họa</th>
+                    <td>GTX 1660 hoặc RX 5600, VRAM 6 GB</td>
+                </tr>
+                <tr>
+                    <th>Ổ cứng</th>
+                    <td>SSD, khoảng 3 GB trống</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="Phn_Card Phn_DownloadCardFlex">
+            <div>
+                <h2>Bản Cài Đặt Chính Thức</h2>
+                <p>Gói nén bao gồm toàn bộ tệp thực thi và dữ liệu trò chơi, không cần cài đặt thêm phần mềm hỗ trợ.</p>
+                <ol class="Phn_StepList">
+                    <li>Bấm nút tải xuống bên dưới để nhận tệp <strong>DaiPhong_v1.0.zip</strong> từ Google Drive.</li>
+                    <li>Nhấp chuột phải vào tệp và chọn <strong>Extract All</strong> để giải nén.</li>
+                    <li>Mở thư mục vừa giải nén và khởi chạy <strong>DaiPhong.exe</strong>.</li>
+                </ol>
+            </div>
+            <div class="Phn_DownloadActionWrap">
+                <a href="https://drive.google.com/file/d/12Q6EXdV7ZK75fS0EAx7xxh1ML6g_GAZ_/view?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="Phn_ActionBtn"
+                   onclick="Phn_StartDownloadNotice()">Tải Ngay (v1.0)</a>
+                <p id="phn_download_notice" class="Phn_DownloadNotice"></p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div th:replace="~{fragments/Phn_Footer :: footer}"></div>
+
+<script>
+    let phn_noticeTimer = null;
+
+    function Phn_StartDownloadNotice() {
+        const phn_notice = document.getElementById('phn_download_notice');
+        const phn_countEl = document.getElementById('phn_download_count');
+
+        fetch('/Phn_TangLuotTai', {
+            method: 'POST',
+            keepalive: true
+        }).catch(function () {});
+
+        if (phn_countEl) {
+            const phn_current = parseInt(phn_countEl.textContent, 10);
+            if (!Number.isNaN(phn_current)) {
+                phn_countEl.textContent = String(phn_current + 1);
+            }
+        }
+
+        if (phn_notice) {
+            phn_notice.textContent = 'Đang mở liên kết tải xuống DaiPhong_v1.0.zip trên Google Drive...';
+            if (phn_noticeTimer) {
+                clearTimeout(phn_noticeTimer);
+            }
+            phn_noticeTimer = setTimeout(function () {
+                phn_notice.textContent = '';
+            }, 4000);
+        }
+    }
+</script>
+</body>
+</html>

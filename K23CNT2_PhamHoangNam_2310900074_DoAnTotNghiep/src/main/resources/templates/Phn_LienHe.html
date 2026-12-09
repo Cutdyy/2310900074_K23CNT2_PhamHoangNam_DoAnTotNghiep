@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góp Ý &amp; Báo Lỗi - ĐẠI PHONG HORROR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/Phn_Style.css}">
+    <style>
+        .Phn_FeedbackHero {
+            background: linear-gradient(125deg, #170c0e 0%, #101217 65%, #191d24 100%);
+            border: 1px solid var(--phn-border, #2a2e37);
+            border-left: 4px solid var(--phn-accent, #b81d1d);
+            border-radius: 10px;
+            padding: 38px 34px;
+            margin-bottom: 36px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .Phn_FeedbackBadge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(184, 29, 29, 0.22);
+            border: 1px solid var(--phn-accent, #b81d1d);
+            color: #ff6b6b;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .Phn_FeedbackTitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+            font-weight: 800;
+            color: var(--phn-gold, #e6cfa3);
+            margin: 0 0 10px;
+        }
+
+        .Phn_FeedbackSubtitle {
+            font-size: 0.98rem;
+            color: #c8cdd6;
+            line-height: 1.65;
+            margin: 0;
+            max-width: 720px;
+        }
+
+        .Phn_AlertSuccess {
+            background: rgba(34, 139, 34, 0.16);
+            border: 1px solid #2e8b57;
+            color: #98fb98;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            font-size: 0.94rem;
+            font-weight: 600;
+        }
+
+        .Phn_AlertError {
+            background: rgba(184, 29, 29, 0.18);
+            border: 1px solid #cf2323;
+            color: #ff8080;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            font-size: 0.94rem;
+            font-weight: 600;
+        }
+
+        .Phn_ContactLayout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 28px;
+            align-items: start;
+            margin-bottom: 48px;
+        }
+
+        .Phn_FormCard,
+        .Phn_InfoCard {
+            background: var(--phn-card, #14171d);
+            border: 1px solid var(--phn-border, #282c34);
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        .Phn_CardHeading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 20px;
+            padding-left: 12px;
+            border-left: 4px solid var(--phn-accent, #b81d1d);
+        }
+
+        .Phn_FormRow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .Phn_FormGroup {
+            margin-bottom: 18px;
+        }
+
+        .Phn_Label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--phn-gold, #e6cfa3);
+        }
+
+        .Phn_Input,
+        .Phn_Select,
+        .Phn_Textarea {
+            width: 100%;
+            background: #0d0f13;
+            border: 1px solid #2e333d;
+            border-radius: 6px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.94rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .Phn_Input:focus,
+        .Phn_Select:focus,
+        .Phn_Textarea:focus {
+            outline: none;
+            border-color: var(--phn-accent, #b81d1d);
+            box-shadow: 0 0 0 3px rgba(184, 29, 29, 0.2);
+        }
+
+        .Phn_Textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .Phn_StarGroup {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .Phn_StarGroup input {
+            display: none;
+        }
+
+        .Phn_StarGroup label {
+            font-size: 1.5rem;
+            color: #3a3f4b;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .Phn_StarGroup input:checked ~ label,
+        .Phn_StarGroup label:hover,
+        .Phn_StarGroup label:hover ~ label {
+            color: #e6cfa3;
+        }
+
+        .Phn_SubmitBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #9e1b1b, #6e1010);
+            color: #ffffff;
+            border: 1px solid #cf2323;
+            border-radius: 6px;
+            padding: 13px 28px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .Phn_SubmitBtn:hover {
+            background: linear-gradient(135deg, #cf2323, #9e1b1b);
+            transform: translateY(-2px);
+        }
+
+        .Phn_InfoList {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 22px;
+        }
+
+        .Phn_InfoItem {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #22262e;
+            color: #d5d9e0;
+            font-size: 0.93rem;
+        }
+
+        .Phn_InfoItem:last-child {
+            border-bottom: none;
+        }
+
+        .Phn_InfoItem i {
+            color: var(--phn-gold, #e6cfa3);
+            margin-top: 3px;
+            width: 18px;
+            text-align: center;
+        }
+
+        .Phn_BugTipBox {
+            background: rgba(184, 29, 29, 0.1);
+            border: 1px solid rgba(184, 29, 29, 0.4);
+            border-radius: 6px;
+            padding: 16px 18px;
+            font-size: 0.88rem;
+            color: #cfd4dd;
+            line-height: 1.65;
+        }
+
+        .Phn_BugTipBox strong {
+            color: #ff7a7a;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .Phn_FeedbackListSection {
+            margin-bottom: 48px;
+        }
+
+        .Phn_FeedbackGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .Phn_FeedbackItem {
+            background: #101217;
+            border: 1px solid var(--phn-border, #282c34);
+            border-top: 3px solid var(--phn-accent, #b81d1d);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .Phn_FeedbackItemTop {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .Phn_FeedbackAuthor {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 0.98rem;
+        }
+
+        .Phn_FeedbackType {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            background: rgba(158, 27, 27, 0.22);
+            color: var(--phn-gold, #e6cfa3);
+            border: 1px solid rgba(158, 27, 27, 0.55);
+        }
+
+        .Phn_FeedbackStars {
+            color: #e6cfa3;
+            font-size: 0.86rem;
+            margin-bottom: 10px;
+        }
+
+        .Phn_FeedbackBody {
+            color: #cdd2db;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin: 0 0 12px;
+            white-space: pre-line;
+        }
+
+        .Phn_FeedbackTime {
+            font-size: 0.78rem;
+            color: #7d8390;
+        }
+
+        .Phn_EmptyState {
+            background: #101217;
+            border: 1px dashed #2e333d;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            color: #8a8e99;
+            font-size: 0.94rem;
+        }
+
+        @media (max-width: 860px) {
+            .Phn_ContactLayout,
+            .Phn_FormRow {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/Phn_Header :: header}"></div>
+<div th:replace="~{fragments/Phn_Sidebar :: sidebar}"></div>
+
+<main class="Phn_PageContainer">
+
+    <section class="Phn_FeedbackHero">
+        <span class="Phn_FeedbackBadge">Hỗ Trợ &amp; Phản Hồi • Đại Phong v1.0</span>
+        <h1 class="Phn_FeedbackTitle">Góp Ý &amp; Báo Lỗi Trò Chơi</h1>
+        <p class="Phn_FeedbackSubtitle">
+            Mọi đóng góp về trải nghiệm, cân bằng độ khó hoặc báo lỗi kỹ thuật đều giúp dự án hoàn thiện tốt hơn trong các bản cập nhật tiếp theo.
+        </p>
+    </section>
+
+    <div th:if="${phn_thongBaoThanhCong}" class="Phn_AlertSuccess">
+        <i class="fa-solid fa-circle-check"></i>
+        <span th:text="${phn_thongBaoThanhCong}"></span>
+    </div>
+
+    <div th:if="${phn_thongBaoLoi}" class="Phn_AlertError">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span th:text="${phn_thongBaoLoi}"></span>
+    </div>
+
+    <section class="Phn_ContactLayout">
+        <div class="Phn_FormCard">
+            <h2 class="Phn_CardHeading">Gửi Phản Hồi Của Bạn</h2>
+            <form th:action="@{/Phn_LienHe}" th:object="${phn_gopY}" method="post">
+                <div class="Phn_FormRow">
+                    <div class="Phn_FormGroup">
+                        <label class="Phn_Label" for="phn_hoTen">Tên người chơi *</label>
+                        <input id="phn_hoTen" type="text" th:field="*{phn_hoTen}" class="Phn_Input" placeholder="Nhập tên hoặc nickname" required>
+                    </div>
+                    <div class="Phn_FormGroup">
+                        <label class="Phn_Label" for="phn_email">Email (không bắt buộc)</label>
+                        <input id="phn_email" type="email" th:field="*{phn_email}" class="Phn_Input" placeholder="example@gmail.com">
+                    </div>
+                </div>
+
+                <div class="Phn_FormRow">
+                    <div class="Phn_FormGroup">
+                        <label class="Phn_Label" for="phn_loai">Phân loại</label>
+                        <select id="phn_loai" th:field="*{phn_loai}" class="Phn_Select">
+                            <option value="Góp ý lối chơi">Góp ý lối chơi</option>
+                            <option value="Báo lỗi kỹ thuật">Báo lỗi kỹ thuật</option>
+                            <option value="Đồ họa & Âm thanh">Đồ họa &amp; Âm thanh</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                    <div class="Phn_FormGroup">
+                        <label class="Phn_Label">Đánh giá trải nghiệm</label>
+                        <div class="Phn_StarGroup">
+                            <input type="radio" id="phn_star5" th:field="*{phn_danhGia}" value="5">
+                            <label for="phn_star5"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="phn_star4" th:field="*{phn_danhGia}" value="4">
+                            <label for="phn_star4"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="phn_star3" th:field="*{phn_danhGia}" value="3">
+                            <label for="phn_star3"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="phn_star2" th:field="*{phn_danhGia}" value="2">
+                            <label for="phn_star2"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="phn_star1" th:field="*{phn_danhGia}" value="1">
+                            <label for="phn_star1"><i class="fa-solid fa-star"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="Phn_FormGroup">
+                    <label class="Phn_Label" for="phn_noiDung">Nội dung chi tiết *</label>
+                    <textarea id="phn_noiDung" th:field="*{phn_noiDung}" class="Phn_Textarea" placeholder="Mô tả cảm nhận hoặc lỗi bạn gặp phải trong quá trình chơi..." required></textarea>
+                </div>
+
+                <button type="submit" class="Phn_SubmitBtn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Gửi Góp Ý
+                </button>
+            </form>
+        </div>
+
+        <aside class="Phn_InfoCard">
+            <h2 class="Phn_CardHeading">Thông Tin Dự Án</h2>
+            <ul class="Phn_InfoList">
+                <li class="Phn_InfoItem">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Tác giả: <strong>Phạm Hoàng Nam</strong></span>
+                </li>
+                <li class="Phn_InfoItem">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Đồ án tốt nghiệp ngành Công nghệ thông tin</span>
+                </li>
+                <li class="Phn_InfoItem">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Phiên bản hiện tại: <strong>Đại Phong v1.0 (Unity 6)</strong></span>
+                </li>
+            </ul>
+
+            <div class="Phn_BugTipBox">
+                <strong>Mẹo khi gửi báo lỗi (Bug Report)</strong>
+                Hãy ghi rõ khu vực xảy ra lỗi (ví dụ: Lớp 4A2, Phòng Y Tế, Căng Tin), thao tác ngay trước khi lỗi xuất hiện và cấu hình máy đang sử dụng để mình dễ tái hiện và sửa nhanh hơn.
+            </div>
+        </aside>
+    </section>
+
+    <section class="Phn_FeedbackListSection">
+        <h2 class="Phn_CardHeading">Phản Hồi Gần Đây</h2>
+
+        <div th:if="${#lists.isEmpty(phn_danhSachGopY)}" class="Phn_EmptyState">
+            Chưa có phản hồi nào. Hãy là người đầu tiên chia sẻ trải nghiệm của bạn về Đại Phong.
+        </div>
+
+        <div th:if="${!#lists.isEmpty(phn_danhSachGopY)}" class="Phn_FeedbackGrid">
+            <article class="Phn_FeedbackItem" th:each="phn_item : ${phn_danhSachGopY}">
+                <div class="Phn_FeedbackItemTop">
+                    <span class="Phn_FeedbackAuthor" th:text="${phn_item.phn_hoTen}"></span>
+                    <span class="Phn_FeedbackType" th:text="${phn_item.phn_loai}"></span>
+                </div>
+                <div class="Phn_FeedbackStars">
+                    <i class="fa-solid fa-star" th:each="phn_i : ${#numbers.sequence(1, phn_item.phn_danhGia)}"></i>
+                </div>
+                <p class="Phn_FeedbackBody" th:text="${phn_item.phn_noiDung}"></p>
+                <div class="Phn_FeedbackTime" th:text="${phn_item.phn_ngayGui}"></div>
+            </article>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/Phn_Footer :: footer}"></div>
+
+</body>
+</html>

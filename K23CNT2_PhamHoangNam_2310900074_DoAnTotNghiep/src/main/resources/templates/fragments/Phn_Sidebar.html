@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar" id="phnSidebar"
+       style="position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: #111015; border-right: 1px solid rgba(212, 175, 55, 0.25); padding: 24px 20px; z-index: 1100; transform: translateX(-100%); transition: transform 0.25s ease;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.2);">
+        <span style="font-family: 'Playfair Display', serif; color: #d4af37; font-size: 1.2rem; font-weight: 700;">Danh Mục</span>
+        <button type="button" onclick="document.getElementById('phnSidebar').style.transform='translateX(-100%)'"
+                style="background: transparent; border: none; color: #9a948c; font-size: 1.1rem; cursor: pointer;">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+        <li><a th:href="@{/}" style="color: #e6e2dc; text-decoration: none; display: block; padding: 8px 10px;">Trang Chủ</a></li>
+        <li><a th:href="@{/Phn_GioiThieu}" style="color: #e6e2dc; text-decoration: none; display: block; padding: 8px 10px;">Cốt Truyện</a></li>
+        <li><a th:href="@{/Phn_TaiGame}" style="color: #e6e2dc; text-decoration: none; display: block; padding: 8px 10px;">Tải Xuống</a></li>
+        <li><a th:href="@{/Phn_LienHe}" style="color: #d4af37; text-decoration: none; display: block; padding: 8px 10px;">Liên Hệ & Hỗ Trợ</a></li>
+    </ul>
+</aside>
+</body>
+</html>
